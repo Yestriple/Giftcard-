@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gift card · USDT checkout</title>
+  <!-- Font & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f5f7fb;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app-container {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* header */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .page-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0b1b32;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-header h1 i {
+      color: #2f6bff;
+      font-size: 28px;
+    }
+    .badge-usdt {
+      background: #1a2e4a;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.2px;
+    }
+    .badge-usdt i {
+      color: #26a17b;
+    }
+
+    /* discount rate banner */
+    .rate-banner {
+      background: linear-gradient(95deg, #eef3ff 0%, #e1e9fe 100%);
+      border-left: 6px solid #2f6bff;
+      padding: 12px 22px;
+      border-radius: 14px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rate-banner p {
+      font-weight: 500;
+      color: #102a4c;
+      font-size: 15px;
+    }
+    .rate-banner strong {
+      background: #2f6bff;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 14px;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    /* gifts grid */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .gift-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px 8px 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1.5px solid #e9edf4;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: #1e2e4a;
+    }
+    .gift-card i {
+      font-size: 26px;
+      color: #2f6bff;
+      margin-bottom: 2px;
+    }
+    .gift-card span {
+      font-size: 14px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+    .gift-card .sub {
+      font-size: 11px;
+      color: #6c7e9a;
+      font-weight: 400;
+    }
+    .gift-card.active {
+      border-color: #2f6bff;
+      background: #f0f5ff;
+      box-shadow: 0 8px 16px rgba(47, 107, 255, 0.12);
+    }
+
+    /* amounts row */
+    .amount-section {
+      margin-bottom: 28px;
+    }
+    .amount-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .amount-header h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0b1b32;
+    }
+    .amount-header span {
+      font-size: 14px;
+      color: #2f6bff;
+      font-weight: 500;
+      background: #e9f0ff;
+      padding: 4px 12px;
+      border-radius: 40px;
+    }
+    .amount-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .amount-btn {
+      background: white;
+      border: 1.5px solid #dce3ef;
+      border-radius: 40px;
+      padding: 10px 20px;
+      font-weight: 600;
+      font-size: 15px;
+      color: #1e2e4a;
+      cursor: pointer;
+      transition: all 0.1s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      min-width: 70px;
+      text-align: center;
+    }
+    .amount-btn.active {
+      background: #2f6bff;
+      border-color: #2f6bff;
+      color: white;
+      box-shadow: 0 8px 14px -6px #2f6bff80;
+    }
+
+    /* currency section */
+    .currency-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      margin: 24px 0 28px;
+      background: white;
+      padding: 12px 22px;
+      border-radius: 60px;
+      border: 1px solid #e3e9f2;
+      width: fit-content;
+    }
+    .currency-label {
+      font-weight: 500;
+      color: #3d506e;
+      font-size: 15px;
+    }
+    .currency-options {
+      display: flex;
+      gap: 8px;
+    }
+    .curr-btn {
+      background: transparent;
+      border: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 6px 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      color: #3b4f6e;
+      transition: all 0.1s;
+      border: 1.5px solid transparent;
+    }
+    .curr-btn.active {
+      background: #2f6bff;
+      color: white;
+    }
+
+    /* summary row */
+    .summary-card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e9edf4;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .summary-left h3 {
+      font-size: 14px;
+      font-weight: 500;
+      color: #6c7e9a;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .summary-price {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0b1b32;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .summary-price .original {
+      font-size: 16px;
+      color: #9aa9c0;
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+    .summary-price .discount-tag {
+      font-size: 13px;
+      background: #e2f7ec;
+      color: #0b6b3d;
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .summary-right {
+      text-align: right;
+    }
+    .summary-right .usdt-amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: #26a17b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* payment details */
+    .payment-details {
+      background: #f9fcff;
+      border-radius: 24px;
+      padding: 24px 28px;
+      border: 1px solid #dbe4f0;
+      margin-bottom: 24px;
+    }
+    .payment-details h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #0b1b32;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .payment-method {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      background: white;
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      border: 1px solid #e6ecf5;
+    }
+    .pay-label {
+      font-weight: 600;
+      font-size: 15px;
+      color: #1b2c47;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pay-label i {
+      font-size: 18px;
+      color: #2f6bff;
+    }
+    .pay-address {
+      font-family: 'SF Mono', 'Menlo', monospace;
+      background: #ecf2fc;
+      padding: 10px 16px;
+      border-radius: 40px;
+      font-size: 14px;
+      color: #0b1b32;
+      letter-spacing: 0.2px;
+      word-break: break-all;
+      flex: 1;
+      min-width: 240px;
+    }
+    .copy-btn {
+      background: transparent;
+      border: none;
+      color: #2f6bff;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 30px;
+      transition: background 0.1s;
+    }
+    .copy-btn:hover {
+      background: #e2ecfe;
+    }
+
+    /* upload & email */
+    .upload-email-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 26px 0 20px;
+    }
+    .upload-box, .email-box {
+      background: white;
+      border-radius: 24px;
+      padding: 20px 24px;
+      border: 1px solid #e3e9f2;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    .upload-box label, .email-box label {
+      font-weight: 600;
+      font-size: 14px;
+      color: #2d3d5a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .file-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .file-input-wrapper input[type="file"] {
+      display: none;
+    }
+    .custom-file-upload {
+      background: #f0f5ff;
+      padding: 12px 22px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 14px;
+      color: #2f6bff;
+      cursor: pointer;
+      border: 1.5px dashed #2f6bff;
+      transition: background 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .custom-file-upload:hover {
+      background: #e3edff;
+    }
+    .file-name {
+      font-size: 13px;
+      color: #4a5f7e;
+      background: #f2f6fd;
+      padding: 8px 16px;
+      border-radius: 30px;
+    }
+    .email-box input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 50px;
+      border: 1.5px solid #dce3ef;
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+      transition: border 0.1s;
+    }
+    .email-box input:focus {
+      border-color: #2f6bff;
+    }
+
+    /* action button */
+    .buy-now-btn {
+      width: 100%;
+      background: #2f6bff;
+      border: none;
+      padding: 22px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 20px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-top: 10px;
+      box-shadow: 0 16px 30px -8px #2f6bff99;
+      letter-spacing: 0.3px;
+    }
+    .buy-now-btn:hover {
+      background: #1e5aff;
+      transform: scale(1.005);
+    }
+    .buy-now-btn i {
+      font-size: 22px;
+    }
+
+    /* note */
+    .footer-note {
+      font-size: 13px;
+      color: #7b8ca6;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .upload-email-row {
+        grid-template-columns: 1fr;
+      }
+      .summary-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .summary-right {
+        text-align: left;
+        width: 100%;
+      }
+      .currency-section {
+        width: 100%;
+        border-radius: 30px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <!-- header -->
+  <div class="page-header">
+    <h1><i class="fas fa-gift"></i> GiftCardHub</h1>
+    <div class="badge-usdt"><i class="fas fa-tether"></i> USDT only</div>
+  </div>
+
+  <!-- rate banner -->
+  <div class="rate-banner">
+    <p><i class="fas fa-tags" style="margin-right: 8px;"></i> All gift cards are <strong>10–15% less</strong> than original value — pay in USDT.</p>
+  </div>
+
+  <!-- gift cards grid (all 22 cards) -->
+  <div class="gift-grid" id="giftGrid"></div>
+
+  <!-- amount selector -->
+  <div class="amount-section">
+    <div class="amount-header">
+      <h2>Select amount</h2>
+      <span id="discountHint">10–15% off</span>
+    </div>
+    <div class="amount-grid" id="amountGrid"></div>
+  </div>
+
+  <!-- currency selector -->
+  <div class="currency-section">
+    <span class="currency-label"><i class="fas fa-coins"></i> Currency:</span>
+    <div class="currency-options" id="currencyOptions">
+      <button class="curr-btn active" data-currency="$">$ USD</button>
+      <button class="curr-btn" data-currency="€">€ EUR</button>
+      <button class="curr-btn" data-currency="A$">A$ AUD</button>
+      <button class="curr-btn" data-currency="C$">C$ CAD</button>
+      <button class="curr-btn" data-currency="£">£ GBP</button>
+    </div>
+  </div>
+
+  <!-- summary (price in USD & USDT) -->
+  <div class="summary-card">
+    <div class="summary-left">
+      <h3>You pay</h3>
+      <div class="summary-price">
+        <span id="finalUSD">$0</span>
+        <span class="original" id="originalUSD">$0</span>
+        <span class="discount-tag" id="discountPercent">10% off</span>
+      </div>
+    </div>
+    <div class="summary-right">
+      <div class="usdt-amount">
+        <i class="fas fa-tether" style="color: #26a17b;"></i>
+        <span id="usdtAmount">0.00 USDT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- payment details -->
+  <div class="payment-details">
+    <h3><i class="fas fa-wallet"></i> Payment addresses</h3>
+    <div class="payment-method">
+      <div class="pay-label"><i class="fab fa-btc"></i> BNB Smart Chain (BEP20)</div>
+      <div class="pay-address" id="bep20Address">0xcf72c65ade6238c5ca904d5ff796a0bcff147e7f</div>
+      <button class="copy-btn" data-copy="0xcf72c65ade6238c5ca904d5ff796a0bcff147e7f"><i class="far fa-copy"></i> Copy</button>
+    </div>
+    <div class="payment-method">
+      <div class="pay-label"><i class="fab fa-ethereum"></i> TRX Tron (TRC20)</div>
+      <div class="pay-address" id="trc20Address">THX7aZumSYBwB7oRRzA7X7MuNRcX8kF6dd</div>
+      <button class="copy-btn" data-copy="THX7aZumSYBwB7oRRzA7X7MuNRcX8kF6dd"><i class="far fa-copy"></i> Copy</button>
+    </div>
+  </div>
+
+  <!-- upload payment screenshot & email -->
+  <div class="upload-email-row">
+    <div class="upload-box">
+      <label><i class="fas fa-camera"></i> Payment screenshot</label>
+      <div class="file-input-wrapper">
+        <label for="fileUpload" class="custom-file-upload"><i class="fas fa-cloud-upload-alt"></i> Choose file</label>
+        <input type="file" id="fileUpload" accept="image/*">
+        <span class="file-name" id="fileName">No file selected</span>
+      </div>
+    </div>
+    <div class="email-box">
+      <label><i class="fas fa-envelope"></i> Email to receive e-codes</label>
+      <input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email">
+    </div>
+  </div>
+
+  <!-- BUY BUTTON -->
+  <button class="buy-now-btn" id="buyButton">
+    <i class="fas fa-shopping-cart"></i> Buy now · <span id="buyBtnAmount">$0</span>
+  </button>
+  <div class="footer-note">
+    <i class="fas fa-shield-alt"></i> After payment, send screenshot & email — e-codes delivered within 24h.
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- DATA -----
+    const giftCards = [
+      { name: "Steam", icon: "fa-steam" },
+      { name: "PlayStation", icon: "fa-playstation" },
+      { name: "Xbox", icon: "fa-xbox" },
+      { name: "Netflix", icon: "fa-netflix" },
+      { name: "Spotify", icon: "fa-spotify" },
+      { name: "Visa", icon: "fa-cc-visa" },
+      { name: "Mastercard", icon: "fa-cc-mastercard" },
+      { name: "Sephora", icon: "fa-bag-shopping" },
+      { name: "Walmart", icon: "fa-cart-shopping" },
+      { name: "Target", icon: "fa-bullseye" },
+      { name: "Nike", icon: "fa-shoe-prints" },
+      { name: "Adidas", icon: "fa-shoe-prints" },
+      { name: "Roblox", icon: "fa-gamepad" },
+      { name: "Razer Gold", icon: "fa-head-side-goggles" },
+      { name: "Uber", icon: "fa-uber" },
+      { name: "Airbnb", icon: "fa-airbnb" },
+      { name: "eBay", icon: "fa-ebay" },
+      { name: "Best Buy", icon: "fa-tag" },
+      { name: "Starbucks", icon: "fa-mug-hot" },
+      { name: "Nintendo eShop", icon: "fa-nintendo-switch" },
+      { name: "Macy's", icon: "fa-bag-shopping" },
+      { name: "Nordstrom", icon: "fa-bag-shopping" }
+    ];
+
+    const amounts = [10, 20, 25, 30, 40, 50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 700, 800, 900, 1000];
+    const currencies = {
+      '$': { symbol: '$', rate: 1 },       // USD base
+      '€': { symbol: '€', rate: 0.92 },    // approximate
+      'A$': { symbol: 'A$', rate: 1.52 },
+      'C$': { symbol: 'C$', rate: 1.36 },
+      '£': { symbol: '£', rate: 0.79 }
+    };
+
+    // discount tiers: 10% for amounts <=100, 12% for <=300, 15% above
+    function getDiscountPercent(amount) {
+      if (amount <= 100) return 10;
+      if (amount <= 300) return 12;
+      return 15;
+    }
+
+    // ----- STATE -----
+    let selectedGift = giftCards[0].name;       // default Steam
+    let selectedAmount = 50;                    // default $50
+    let selectedCurrency = '$';                // default USD
+    let uploadFile = null;
+
+    // ----- DOM refs -----
+    const giftGrid = document.getElementById('giftGrid');
+    const amountGrid = document.getElementById('amountGrid');
+    const currencyOptions = document.getElementById('currencyOptions');
+    const finalUSD = document.getElementById('finalUSD');
+    const originalUSD = document.getElementById('originalUSD');
+    const discountPercentSpan = document.getElementById('discountPercent');
+    const usdtAmount = document.getElementById('usdtAmount');
+    const buyBtnAmount = document.getElementById('buyBtnAmount');
+    const fileUpload = document.getElementById('fileUpload');
+    const fileName = document.getElementById('fileName');
+    const emailInput = document.getElementById('emailInput');
+    const buyButton = document.getElementById('buyButton');
+
+    // ----- RENDER GIFT CARDS -----
+    function renderGiftCards() {
+      giftGrid.innerHTML = '';
+      giftCards.forEach(card => {
+        const div = document.createElement('div');
+        div.className = `gift-card ${selectedGift === card.name ? 'active' : ''}`;
+        div.dataset.gift = card.name;
+        div.innerHTML = `
+          <i class="fab ${card.icon}"></i>
+          <span>${card.name}</span>
+          <span class="sub">gift card</span>
+        `;
+        div.addEventListener('click', () => {
+          selectedGift = card.name;
+          renderGiftCards();
+          updateSummary();
+        });
+        giftGrid.appendChild(div);
+      });
+    }
+
+    // ----- RENDER AMOUNTS -----
+    function renderAmounts() {
+      amountGrid.innerHTML = '';
+      amounts.forEach(amt => {
+        const btn = document.createElement('button');
+        btn.className = `amount-btn ${selectedAmount === amt ? 'active' : ''}`;
+        btn.textContent = `${currencies[selectedCurrency].symbol}${amt}`;
+        btn.dataset.amount = amt;
+        btn.addEventListener('click', () => {
+          selectedAmount = amt;
+          renderAmounts();
+          updateSummary();
+        });
+        amountGrid.appendChild(btn);
+      });
+    }
+
+    // ----- CURRENCY SELECTOR -----
+    function initCurrencySelector() {
+      currencyOptions.querySelectorAll('.curr-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const curr = btn.dataset.currency;
+          selectedCurrency = curr;
+          // update active class
+          currencyOptions.querySelectorAll('.curr-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderAmounts();  // re-render amount buttons with new symbol
+          updateSummary();
+        });
+      });
+    }
+
+    // ----- UPDATE SUMMARY (price in USD & USDT) -----
+    function updateSummary() {
+      // Base amount in USD (original amount)
+      const originalAmountUSD = selectedAmount; // because amounts are in USD base
+
+      // discount percent based on USD amount
+      const discPercent = getDiscountPercent(originalAmountUSD);
+      const discountMultiplier = 1 - discPercent / 100;
+
+      // Final price in USD
+      const finalPriceUSD = originalAmountUSD * discountMultiplier;
+
+      // display original & final in selected currency? 
+      // but summary shows base USD and also conversion maybe? we show final in USD.
+      // However requirement: show final price in the chosen currency, but we also show USD equivalent.
+      // We'll show finalPriceUSD (base) but in the chosen currency? It's better to show in USD and also in currency.
+      // Actually the summary-price shows the price in USD? But selected currency changes amount buttons.
+      // We'll show final price in USD and also the USDT amount.
+      // But to be consistent with currency, we also show the amount in selected currency: 
+      // finalPriceUSD is base USD, but we also show the equivalent in selected currency.
+
+      // But the UI shows "$0" initial, so we'll show final in USD plus the currency symbol? 
+      // Let's keep it simple: show final in USD, but also show original in USD and discount.
+      // Also show final amount in selected currency next to it? 
+      // Actually requirement: "currencies choosen from be $,€,A$,C$,£", so we should display the amount in selected currency.
+      // The original amount is in USD, but the card value is in selected currency? 
+      // We'll interpret: the selected amount is in the chosen currency (e.g., €50). Then we compute USD equivalent? 
+      // But the list of amounts is fixed numbers; those are likely USD base. But we can treat them as face value in chosen currency.
+      // To keep coherent, we'll treat selectedAmount as the face value in the chosen currency.
+      // Then original USD equivalent = amount / currencyRate? Actually we need consistent USDT pricing.
+      // We'll treat the USDT price as (selectedAmount * discount) * USDT_USD_rate? Since USDT ~ 1 USD, we need conversion.
+      // Let's set: base USD amount = selectedAmount / currencies[selectedCurrency].rate? 
+      // That would mean if currency is €, €50 = 50/0.92 ≈ $54.35. But discount applies on USD.
+      // But simpler: the amounts are in USD, and we show equivalent in selected currency? The UI text says "Select amount" with symbols from currency.
+      // We'll go with: the amount buttons show the face value in the selected currency. The underlying USD value is amount / rate.
+      // That way, if user picks €50, they pay USDT equivalent of $50/0.92 = $54.35 base, then discount.
+      // But then the summary shows original and final in USD? We'll display final in USD and also in selected currency for clarity.
+      // However the reference design shows "$0" and originalUSD. Let's keep summary showing USD values and also USDT.
+      // And we also show the final amount in the selected currency inside the summary-price? 
+      // We'll add a small line. I'll adjust: finalUSD element will show the selected currency amount with symbol, and a small note USD equivalent.
+      // But to avoid confusion, I'll show final price in USD (since USDT is pegged to USD) and also the equivalent in selected currency.
+
+      // Let's keep the original design: finalUSD shows final price in USD, originalUSD shows original in USD.
+      // And we add a small text for selected currency equivalent. But the design doesn't have it. 
+      // I'll follow the requested: "currencies choosen from be $,€,A$,C$,£" - so the amounts in the amount buttons should reflect currency.
+      // The summary could display the price in USD (since USDT is USD-pegged) and we also show the USDT amount.
+      // I'll set: final price in USD = (selectedAmount / currencies[selectedCurrency].rate) * (1 - discPercent/100)
+      // But then the original USD = selectedAmount / rate. That makes sense.
+      // The amount buttons show face value in selected currency, but the USD equivalent is computed.
+      // Then the summary originalUSD shows original USD, finalUSD shows final USD.
+      // And we also show the selected currency equivalent of the final price next to it? Not necessary.
+
+      // Let's do that: 
+      const rate = currencies[selectedCurrency].rate; // 1 USD = rate foreign
+      const originalAmountUSD = selectedAmount / rate; // base USD value of the card
+      const discPercentValue = getDiscountPercent(originalAmountUSD);
+      const discountMultiplier = 1 - discPercentValue / 100;
+      const finalAmountUSD = originalAmountUSD * discountMultiplier;
+
+      // USDT amount (pegged 1:1 to USD)
+      const usdtValue = finalAmountUSD; // 1 USDT ≈ 1 USD
+
+      // Update UI
+      finalUSD.textContent = `$${finalAmountUSD.toFixed(2)}`;
+      originalUSD.textContent = `$${originalAmountUSD.toFixed(2)}`;
+      discountPercentSpan.textContent = `${discPercentValue}% off`;
+      usdtAmount.textContent = `${usdtValue.toFixed(2)} USDT`;
+      buyBtnAmount.textContent = `$${finalAmountUSD.toFixed(2)}`;
+
+      // also show discount hint in amount header
+      document.getElementById('discountHint').textContent = `${discPercentValue}% off`;
+
+      // Re-render amount buttons to show active state, but we also need to update the symbols if currency changed
+      // (already done in renderAmounts when currency changes). 
+    }
+
+    // ----- INITIAL RENDER -----
+    function init() {
+      renderGiftCards();
+      renderAmounts();
+      initCurrencySelector();
+      updateSummary();
+
+      // file upload display
+      fileUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          uploadFile = file;
+          fileName.textContent = file.name;
+        } else {
+          uploadFile = null;
+          fileName.textContent = 'No file selected';
+        }
+      });
+
+      // copy buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.dataset.copy;
+          navigator.clipboard.writeText(text).then(() => {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+            setTimeout(() => { btn.innerHTML = originalText; }, 1500);
+          }).catch(() => alert('Press Ctrl+C to copy'));
+        });
+      });
+
+      // buy button
+      buyButton.addEventListener('click', () => {
+        const email = emailInput.value.trim();
+        if (!email) {
+          alert('Please enter your email to receive e-codes.');
+          return;
+        }
+        if (!uploadFile) {
+          alert('Please upload payment screenshot.');
+          return;
+        }
+        // simulate order
+        const summary = `
+✅ Order summary:
+Gift card: ${selectedGift}
+Amount: ${currencies[selectedCurrency].symbol}${selectedAmount} (${selectedCurrency})
+You pay: ${finalUSD.textContent} (${usdtAmount.textContent})
+Email: ${email}
+Screenshot: ${uploadFile.name}
+        `;
+        alert(summary + '\n\nPayment addresses are shown above. Send USDT and we will process your order.');
+      });
+    }
+
+    // start
+    init();
+  })();
+</script>
+</body>
+</html>
